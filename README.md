@@ -93,7 +93,8 @@ attribution and pacing. Only MusicBrainz is implemented here today.
 Version 0.1, tested locally on Windows with synthetic/offline responses. The common
 model is platform-independent Rust; Android/iOS packaging and foreign-language
 bindings have not been validated. Synchronous errors currently use descriptive
-`String` values. Linux/macOS checks are defined in `ci/check.yml`.
+`String` values. GitHub Actions checks Windows, Linux and macOS in
+`.github/workflows/check.yml`.
 
 ```sh
 cargo fmt --check
@@ -104,6 +105,4 @@ cargo doc --no-deps --all-features --locked
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
-[LICENSE](LICENSE), and [THIRD_PARTY.md](THIRD_PARTY.md). `ci/check.yml` is a
-GitHub Actions template; this publishing credential lacks workflow scope, so it
-must be installed as `.github/workflows/check.yml` by a workflow-authorized owner.
+[LICENSE](LICENSE), and [THIRD_PARTY.md](THIRD_PARTY.md).
