@@ -51,17 +51,21 @@ depend on this crate.** Neither module calls into the other.
 
 ## Optional MusicBrainz adapter
 
-```rust,ignore
+```rust
 use release_metadata::{MetadataProvider, SearchQuery, musicbrainz::MusicBrainz};
 
-let client = MusicBrainz::new("YourApp/0.1 (https://example.com/contact)")?;
-let editions = client.search(&SearchQuery {
-    artist: "Example artist".into(), title: "Example album".into(),
-    format: Some("Cassette".into()),
-})?;
-// A real app lets the user choose an edition before loading it.
-if let Some(edition) = editions.first() {
-    let release = client.load(&edition.id)?;
+fn main() -> Result<(), String> {
+    let client = MusicBrainz::new("YourApp/0.1 (https://example.com/contact)")?;
+    let editions = client.search(&SearchQuery {
+        artist: "Example artist".into(), title: "Example album".into(),
+        format: Some("Cassette".into()),
+    })?;
+    // A real app lets the user choose an edition before loading it.
+    if let Some(edition) = editions.first() {
+        let release = client.load(&edition.id)?;
+        println!("{}: {}", release.artist, release.title);
+    }
+    Ok(())
 }
 ```
 
